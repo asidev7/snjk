@@ -10,3 +10,7 @@ dist
 
 # Contenu et images enregistrés par l’admin en local
 .local-data
+
+# Ajouté par Vercel CLI (en gardant le modèle .env.example)
+.env*
+!.env.example
