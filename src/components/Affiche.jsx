@@ -40,14 +40,15 @@ export default function Affiche() {
   const { event: EVENT } = useContenu();
   const AFFICHE = EVENT.affiche || '/affiche-snjk-2026.jpg';
   const ALT = `Affiche officielle du ${EVENT.sigle} ${EVENT.annee} – du ${periode(EVENT.dates.debut, EVENT.dates.fin)} à ${EVENT.lieu.ville}`;
-  const [statut, setStatut] = useState('chargement');
-  const [afficheChargee, setAfficheChargee] = useState(AFFICHE);
-  if (afficheChargee !== AFFICHE) {
-    setAfficheChargee(AFFICHE);
-    setStatut('chargement');
+  // L’affiche est affichée directement ; la maquette ne sert que si le fichier est introuvable.
+  const [erreur, setErreur] = useState(false);
+  const [afficheVue, setAfficheVue] = useState(AFFICHE);
+  if (afficheVue !== AFFICHE) {
+    setAfficheVue(AFFICHE);
+    setErreur(false);
   }
   const [plein, setPlein] = useState(false);
-  const disponible = statut === 'ok';
+  const disponible = !erreur;
 
   useEffect(() => {
     if (!plein) return undefined;
@@ -65,24 +66,24 @@ export default function Affiche() {
       <div className="container-snjk grid items-center gap-12 lg:grid-cols-2">
         <Reveal className="mx-auto w-full max-w-md">
           <div className="card-snjk overflow-hidden p-0">
-            {!disponible && <AffichePlaceholder EVENT={EVENT} />}
-            {statut !== 'erreur' && (
+            {erreur ? (
+              <AffichePlaceholder EVENT={EVENT} />
+            ) : (
               <button
                 type="button"
                 onClick={() => setPlein(true)}
-                className={disponible ? 'group relative block w-full' : 'sr-only'}
+                className="group relative block w-full"
                 aria-label="Agrandir l’affiche"
-                aria-hidden={!disponible || undefined}
-                tabIndex={disponible ? 0 : -1}
               >
                 <img
                   src={AFFICHE}
                   alt={ALT}
+                  width="1600"
+                  height="1600"
                   loading="lazy"
                   decoding="async"
-                  onLoad={(e) => setStatut(e.currentTarget.naturalWidth > 0 ? 'ok' : 'erreur')}
-                  onError={() => setStatut('erreur')}
-                  className="block h-auto w-full"
+                  onError={() => setErreur(true)}
+                  className="block h-auto w-full bg-snjk-light"
                 />
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-snjk-navy/90 px-3 py-2 text-xs font-bold text-white opacity-90 transition group-hover:opacity-100">
                   <ZoomIn className="h-4 w-4" aria-hidden="true" /> Agrandir
