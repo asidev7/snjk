@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+.DS_Store
+*.log
+
+# Secrets locaux (garder .env.example)
+.env
+.env*.local
+
+# Contenu et images enregistrés par l’admin en local
+.local-data

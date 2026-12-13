@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-snjk-light font-sans text-snjk-navy antialiased;
+    overflow-x: clip;
+    /* Motif léger en losanges */
+    background-image:
+      repeating-linear-gradient(45deg, rgba(11, 15, 74, 0.05) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(-45deg, rgba(11, 15, 74, 0.05) 0 1px, transparent 1px 26px);
+  }
+
+  /* Compense la navbar fixe lors de la navigation par ancres */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid #e1251b;
+    outline-offset: 3px;
+  }
+
+  sup {
+    font-size: 0.6em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-snjk {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Mot clé surligné en bloc jaune, comme « JEUNESSE KETOISE » sur l’affiche */
+  .surligne {
+    @apply bg-snjk-yellow px-2 text-snjk-navy;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-snjk-navy px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-snjk-yellow;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-extrabold leading-none transition duration-200 ease-out motion-safe:hover:scale-105 motion-safe:active:scale-100;
+  }
+
+  .btn-primary {
+    @apply btn bg-snjk-yellow text-snjk-navy shadow-lg shadow-snjk-yellow/40 hover:bg-[#ffc534];
+  }
+
+  .btn-outline {
+    @apply btn border-[3px] border-snjk-navy bg-white text-snjk-navy hover:bg-snjk-navy hover:text-white;
+  }
+
+  .btn-light {
+    @apply btn border-[3px] border-white/80 text-white hover:bg-white hover:text-snjk-navy;
+  }
+
+  /* Carte blanche, bordure navy épaisse doublée d’un liseré jaune (encadré du thème) */
+  .card-snjk {
+    @apply rounded-3xl border-4 border-snjk-navy bg-white;
+    box-shadow:
+      0 0 0 5px #fdb913,
+      0 24px 48px -24px rgba(11, 15, 74, 0.45);
+  }
+
+  .card {
+    @apply rounded-3xl border-2 border-snjk-navy/10 bg-white shadow-[0_10px_30px_-18px_rgba(11,15,74,0.35)];
+  }
+}
+
+/* Apparition des sections au scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Bande défilante des partenaires */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  width: max-content;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

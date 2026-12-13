@@ -1,0 +1,8 @@
+# Fichiers jamais envoyés à Vercel lors d’un `vercel deploy`
+node_modules
+dist
+.vercel
+.local-data
+.env
+.env.*
+*.log
