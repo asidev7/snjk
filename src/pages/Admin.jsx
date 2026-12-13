@@ -136,8 +136,9 @@ function OngletGeneral({ c, maj, envoyer }) {
 
   return (
     <>
-      <Bloc titre="Liens importants" description="Les boutons « J’y serai » et « Devenir partenaire » ouvrent ces formulaires.">
-        <Texte label="Lien « J’y serai » (formulaire d’inscription)" valeur={e.liens.jySerai} onChange={(v) => maj(['event', 'liens', 'jySerai'], v)} important type="url" placeholder="https://forms.gle/…" />
+      <Bloc titre="Liens importants" description="Les boutons « J’y serai », « Mon entrée gratuite » et « Devenir partenaire » ouvrent ces liens. Sans formulaire « J’y serai », ce bouton mène à la billetterie.">
+        <Texte label="Lien « J’y serai » (formulaire d’inscription)" valeur={e.liens.jySerai} onChange={(v) => maj(['event', 'liens', 'jySerai'], v)} type="url" placeholder="https://forms.gle/…" />
+        <Texte label="Billetterie — entrée gratuite (Panda Tickets)" valeur={e.liens.billet} onChange={(v) => maj(['event', 'liens', 'billet'], v)} type="url" placeholder="https://panda-tickets.com/…" aide="Bouton vert « Mon entrée gratuite ». Laisser vide pour le masquer." />
         <Texte label="Formulaire « Devenir partenaire »" valeur={e.liens.devenirPartenaire} onChange={(v) => maj(['event', 'liens', 'devenirPartenaire'], v)} important type="url" placeholder="https://forms.gle/…" />
         <Texte label="Page Facebook" valeur={e.liens.facebook} onChange={(v) => maj(['event', 'liens', 'facebook'], v)} important type="url" placeholder="https://www.facebook.com/…" />
         <Texte label="Groupe WhatsApp (facultatif)" valeur={e.liens.whatsappGroupe} onChange={(v) => maj(['event', 'liens', 'whatsappGroupe'], v)} type="url" placeholder="https://chat.whatsapp.com/…" />

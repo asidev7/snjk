@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useContenu } from '../data/contenu';
+import { isTodo } from '../utils/content';
 
 let avertissementAffiche = false;
 
@@ -12,7 +13,9 @@ const TAILLES = {
 
 /** Bouton d’inscription — toujours utiliser ce composant (lien externe). */
 export default function JySeraiButton({ size = 'md', className = '', ...rest }) {
-  const lien = useContenu().event.liens.jySerai;
+  const { jySerai, billet } = useContenu().event.liens;
+  // Formulaire pas encore renseigné → le bouton mène à la billetterie (entrée gratuite)
+  const lien = isTodo(jySerai) && !isTodo(billet) ? billet : jySerai;
 
   if (import.meta.env.DEV && !avertissementAffiche && lien.includes('A_COMPLETER')) {
     avertissementAffiche = true;

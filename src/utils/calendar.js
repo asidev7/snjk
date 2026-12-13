@@ -30,6 +30,7 @@ function plier(ligne) {
 
 function infos(EVENT) {
   const lignes = [`Thème : ${EVENT.theme.accroche} ${EVENT.theme.suite}`];
+  if (!isTodo(EVENT.liens.billet)) lignes.push(`Entrée gratuite (billet) : ${EVENT.liens.billet}`);
   if (!isTodo(EVENT.liens.jySerai)) lignes.push(`Inscription : ${EVENT.liens.jySerai}`);
   lignes.push(`Infos : ${EVENT.siteUrl}`);
   return {

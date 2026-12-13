@@ -92,9 +92,12 @@ function snjkSeo() {
       email: EVENT.contact.email,
       url: site,
     },
+    isAccessibleForFree: true,
     offers: {
       '@type': 'Offer',
-      url: isTodo(EVENT.liens.jySerai) ? site : EVENT.liens.jySerai,
+      url: [EVENT.liens.billet, EVENT.liens.jySerai].find((l) => !isTodo(l)) ?? site,
+      price: 0,
+      priceCurrency: 'XOF',
       availability: 'https://schema.org/InStock',
     },
   };

@@ -4,6 +4,7 @@ import { Mail, Menu, Phone, X } from 'lucide-react';
 import Logo from './Logo';
 import FlagStripe from './FlagStripe';
 import JySeraiButton from './JySeraiButton';
+import BilletButton from './BilletButton';
 import { WhatsAppIcon } from './BrandIcons';
 import { useContenu } from '../data/contenu';
 import { telHref, whatsappHref } from '../utils/content';
@@ -147,6 +148,7 @@ export default function Navbar() {
 
           <div className="container-snjk mt-8 pb-10">
             <JySeraiButton size="full" />
+            <BilletButton size="full" className="mt-3" />
             <div className="mt-6 flex flex-wrap gap-3 text-sm font-bold">
               <a href={telHref(EVENT.contact.telephones[0])} className="btn-light px-4 py-2.5">
                 <Phone className="h-4 w-4" aria-hidden="true" /> Appeler

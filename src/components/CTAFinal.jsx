@@ -1,5 +1,6 @@
 import Reveal from './Reveal';
 import JySeraiButton from './JySeraiButton';
+import BilletButton from './BilletButton';
 import { useContenu } from '../data/contenu';
 import { periode } from '../utils/dates';
 
@@ -30,9 +31,11 @@ export default function CTAFinal() {
         <p className="mt-6 text-lg font-medium text-white/85 sm:text-xl">
           Rejoins-nous du {periode(event.dates.debut, event.dates.fin)}.
         </p>
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <JySeraiButton size="lg" className="px-12 py-5 text-xl" />
+          <BilletButton size="lg" className="px-10 py-5 text-xl" />
         </div>
+        <p className="mt-5 text-sm font-medium text-white/70">Entrée gratuite — billet à réserver sur Panda Tickets.</p>
       </Reveal>
     </section>
   );

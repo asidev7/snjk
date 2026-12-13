@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ListChecks, MapPin } from 'lucide-react';
+import { ListChecks, MapPin, Ticket } from 'lucide-react';
 import Logo from './Logo';
 import Countdown from './Countdown';
 import JySeraiButton from './JySeraiButton';
 import AddToCalendar from './AddToCalendar';
+import BilletButton from './BilletButton';
 import Edition from './Edition';
 import { useContenu } from '../data/contenu';
 import { lieuCourt } from '../utils/content';
@@ -55,15 +56,22 @@ export default function Hero() {
           </span>
         </div>
 
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-snjk-light px-4 py-2 font-bold">
-          <MapPin className="h-5 w-5 text-snjk-red" aria-hidden="true" />
-          {lieuCourt(event.lieu)}
-        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <p className="inline-flex items-center gap-2 rounded-full bg-snjk-light px-4 py-2 font-bold">
+            <MapPin className="h-5 w-5 text-snjk-red" aria-hidden="true" />
+            {lieuCourt(event.lieu)}
+          </p>
+          <p className="inline-flex items-center gap-2 rounded-full bg-snjk-green-dark px-4 py-2 font-black uppercase tracking-wide text-white">
+            <Ticket className="h-5 w-5" aria-hidden="true" />
+            Entrée gratuite
+          </p>
+        </div>
 
         <Countdown className="mt-8 w-full max-w-md" />
 
         <div className="mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
           <JySeraiButton size="lg" />
+          <BilletButton size="lg" />
           <Link to="/#programme" className="btn-outline px-6 py-3.5 text-base">
             <ListChecks className="h-5 w-5" aria-hidden="true" />
             Voir le programme

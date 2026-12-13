@@ -31,7 +31,8 @@ export const EVENT = {
     mapsEmbed: 'https://www.google.com/maps?q=Kétou,Bénin&output=embed',
   },
   liens: {
-    jySerai: 'https://forms.gle/A_COMPLETER', // ← LIEN EXTERNE « J'Y SERAI »
+    jySerai: 'https://forms.gle/A_COMPLETER', // ← LIEN EXTERNE « J'Y SERAI » (vide → mène à la billetterie)
+    billet: 'https://panda-tickets.com/evenement/snjk2026/', // entrée gratuite (Panda Tickets)
     devenirPartenaire: 'https://forms.gle/A_COMPLETER', // formulaire partenaires
     facebook: 'https://www.facebook.com/A_COMPLETER',
     whatsappGroupe: '', // optionnel
